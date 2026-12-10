@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The search, step by step</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Stateless model checking of MPI with reads-from DPOR: Systems Day poster, Aayushi Gautam, Gene Cooperman (Northeastern University), Rupak Majumdar (MPI-SWS).">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0E1A2B}
+x-dc{display:none}
+#stage{position:absolute;left:0;top:0;width:2560px;height:1440px;transform-origin:0 0}
+#fit-hint{position:absolute;left:0;right:0;display:none;text-align:center;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#C3CEDC;padding:0 16px}
+</style>
+<script src="qr.js"></script>
+<script src="poster-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1D5CC9}a:hover{color:#123E8C}
+</style>
+</helmet>
+<div style="width:2560px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;background:#E8ECF1;font-family:Inter,sans-serif;color:#142032">
+<header style="background:#0E1A2B;padding:24px 56px;display:flex;align-items:center;gap:32px">
+<a href="index.html" style="display:flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;border:1px solid #3A4C66;color:#FFFFFF;text-decoration:none;font-size:20px;font-weight:600">‹ Back to the poster</a>
+<div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:40px;line-height:48px;font-weight:700;color:#FFFFFF">The search, step by step</h1>
+<div style="font-size:19px;line-height:26px;color:#C3CEDC">How our tool builds an execution graph for each behaviour of poster panel 1’s program, and finds the hidden deadlock.</div>
+</div>
+</header>
+<main style="flex:1;min-height:0;padding:24px 56px 28px;display:grid;grid-template-columns:1560px minmax(0,1fr);gap:32px">
+<div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;min-height:0;overflow:hidden">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:32px;font-weight:700">Execution graph being built</div>
+<div style="position:relative;width:1496px;height:1150px">
+<div style="position:absolute;left:0;top:230px;width:1496px;height:156px;background:#F7F9FB;border-radius:12px"></div>
+<div style="position:absolute;left:0;top:530px;width:1496px;height:156px;background:#F7F9FB;border-radius:12px"></div>
+<div style="position:absolute;left:0;top:830px;width:1496px;height:156px;background:#F7F9FB;border-radius:12px"></div>
+<div style="position:absolute;left:24px;top:292px;font-size:22px;line-height:30px;font-weight:700;color:#4B5869">Rank 0</div>
+<div style="position:absolute;left:24px;top:592px;font-size:22px;line-height:30px;font-weight:700;color:#4B5869">Rank 2</div>
+<div style="position:absolute;left:24px;top:892px;font-size:22px;line-height:30px;font-weight:700;color:#4B5869">Rank 1</div>
+<svg aria-hidden="true" width="1496" height="1150" viewBox="0 0 1496 1150" style="position:absolute;left:0;top:0;width:1496px;height:1150px;overflow:visible;fill:none">
+<defs>
+<marker id="alg-head-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7C889A" stroke="none"/></marker>
+<marker id="alg-head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1D5CC9" stroke="none"/></marker>
+<marker id="alg-head-faint" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9AA6B5" stroke="none"/></marker>
+</defs>
+<line x1="370" y1="308" x2="403" y2="308" marker-end="url(#alg-head-grey)" style="stroke:#7C889A;stroke-width:3;stroke-dasharray:33;stroke-dashoffset:{{e.poxy.d}};opacity:{{e.poxy.o}};transition:stroke-dashoffset 0.6s ease,opacity 0.3s"></line>
+<line x1="500" y1="356" x2="725" y2="858" marker-end="url(#alg-head-blue)" style="stroke:#1D5CC9;stroke-width:4;stroke-dasharray:550;stroke-dashoffset:{{e.my.d}};opacity:{{e.my.o}};transition:stroke-dashoffset 0.9s ease,opacity 0.3s"></line>
+<line x1="820" y1="908" x2="853" y2="908" marker-end="url(#alg-head-grey)" style="stroke:#7C889A;stroke-width:3;stroke-dasharray:33;stroke-dashoffset:{{e.por1.d}};opacity:{{e.por1.o}};transition:stroke-dashoffset 0.6s ease,opacity 0.3s"></line>
+<line x1="275" y1="356" x2="1175" y2="558" marker-end="url(#alg-head-faint)" style="stroke:#9AA6B5;stroke-width:3;stroke-dasharray:10 8;opacity:{{e.mxalt.o}};transition:opacity 0.5s"></line>
+<line x1="275" y1="356" x2="1175" y2="558" marker-end="url(#alg-head-blue)" style="stroke:#1D5CC9;stroke-width:4;stroke-dasharray:922;stroke-dashoffset:{{e.mx.d}};opacity:{{e.mx.o}};transition:stroke-dashoffset 1.1s ease,opacity 0.4s"></line>
+<line x1="950" y1="860" x2="1175" y2="658" marker-end="url(#alg-head-faint)" style="stroke:#9AA6B5;stroke-width:3;stroke-dasharray:10 8;opacity:{{e.mzalt.o}};transition:opacity 0.5s"></line>
+<line x1="950" y1="860" x2="1175" y2="658" marker-end="url(#alg-head-blue)" style="stroke:#1D5CC9;stroke-width:4;stroke-dasharray:302;stroke-dashoffset:{{e.mz.d}};opacity:{{e.mz.o}};transition:stroke-dashoffset 0.8s ease,opacity 0.4s"></line>
+<line x1="990" y1="860" x2="1400" y2="658" marker-end="url(#alg-head-blue)" style="stroke:#1D5CC9;stroke-width:4;stroke-dasharray:457;stroke-dashoffset:{{e.mz2.d}};opacity:{{e.mz2.o}};transition:stroke-dashoffset 0.9s ease,opacity 0.4s"></line>
+<line x1="1270" y1="608" x2="1303" y2="608" marker-end="url(#alg-head-grey)" style="stroke:#7C889A;stroke-width:3;stroke-dasharray:33;stroke-dashoffset:{{e.por2.d}};opacity:{{e.por2.o}};transition:stroke-dashoffset 0.6s ease,opacity 0.3s"></line>
+</svg>
+<div style="position:absolute;left:180px;top:260px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.sx.o}};background:{{n.sx.bg}};border:{{n.sx.bd}};transform:{{n.sx.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>send x</b><br>to rank 2</span></div>
+<div style="position:absolute;left:405px;top:260px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.sy.o}};background:{{n.sy.bg}};border:{{n.sy.bd}};transform:{{n.sy.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>send y</b><br>to rank 1</span></div>
+<div style="position:absolute;left:630px;top:860px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.r1y.o}};background:{{n.r1y.bg}};border:{{n.r1y.bd}};transform:{{n.r1y.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>receive</b><br>from rank 0</span></div>
+<div style="position:absolute;left:855px;top:860px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.sz.o}};background:{{n.sz.bg}};border:{{n.sz.bd}};transform:{{n.sz.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>send z</b><br>to rank 2</span></div>
+<div style="position:absolute;left:1080px;top:560px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.rany.o}};background:{{n.rany.bg}};border:{{n.rany.bd}};transform:{{n.rany.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>receive</b><br>from any rank</span></div>
+<div style="position:absolute;left:1305px;top:560px;width:190px;height:96px;box-sizing:border-box;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:26px;opacity:{{n.r1.o}};background:{{n.r1.bg}};border:{{n.r1.bd}};transform:{{n.r1.tf}};transition:opacity 0.4s,background 0.4s,border 0.4s,transform 0.4s"><span><b>receive</b><br>from rank 1</span></div>
+<div style="position:absolute;left:600px;top:470px;width:150px;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border-radius:8px;text-align:center;font-size:17px;line-height:22px;font-weight:700;color:#1D5CC9;opacity:{{l.takesx}};transition:opacity 0.4s">takes x</div>
+<div style="position:absolute;left:800px;top:770px;width:170px;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border-radius:8px;text-align:center;font-size:17px;line-height:22px;font-weight:700;color:#7C889A;opacity:{{l.altz}};transition:opacity 0.4s">or it takes z</div>
+<div style="position:absolute;left:800px;top:770px;width:170px;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border-radius:8px;text-align:center;font-size:17px;line-height:22px;font-weight:700;color:#1D5CC9;opacity:{{l.takesz}};transition:opacity 0.4s">takes z</div>
+<div style="position:absolute;left:140px;top:368px;width:150px;text-align:center;font-size:17px;line-height:22px;font-weight:700;color:#B8430B;opacity:{{l.never}};transition:opacity 0.4s">never received</div>
+<div style="position:absolute;left:1305px;top:668px;width:190px;text-align:center;font-size:17px;line-height:22px;font-weight:700;color:#B8430B;opacity:{{l.waits}};transition:opacity 0.4s">waits forever</div>
+<div style="position:absolute;left:180px;top:96px;padding:12px 22px;border-radius:12px;background:#EAF1FC;border:2px solid #1D5CC9;font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:34px;font-weight:700;color:#1D5CC9;opacity:{{l.b1}};transition:opacity 0.4s">Behaviour 1: complete</div>
+<div style="position:absolute;left:180px;top:96px;padding:12px 22px;border-radius:12px;background:#FFF1E8;border:2px solid #B8430B;font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:34px;font-weight:700;color:#B8430B;opacity:{{l.b2}};transition:opacity 0.4s">Behaviour 2: deadlock</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0;min-height:0">
+<div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:32px;font-weight:700">The program (poster panel 1)</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:19px;line-height:28px;white-space:pre;background:#F2F4F7;border-radius:10px;padding:14px 18px;color:#142032">rank 0: send(x → 2)
+        send(y → 1)
+rank 1: receive(from 0)
+        send(z → 2)
+rank 2: receive(from any)
+        receive(from 1)</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;height:390px;box-sizing:border-box">
+<div style="font-size:18px;line-height:24px;font-weight:600;color:#4B5869">Step {{stepNo}} of {{stepCount}}</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:40px;font-weight:700;color:#142032">{{title}}</div>
+<p style="margin:0;font-size:22px;line-height:32px;color:#142032">{{caption}}</p>
+</div>
+<div style="display:flex;gap:12px">
+<button type="button" onClick="{{back}}" style="flex:1;min-height:56px;border-radius:12px;font-family:Inter,sans-serif;font-size:20px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#142032;border:1px solid #D8DEE6">‹ Back</button>
+<button type="button" onClick="{{toggle}}" style="flex:1.4;min-height:56px;border-radius:12px;font-family:Inter,sans-serif;font-size:20px;font-weight:700;cursor:pointer;background:#1D5CC9;color:#FFFFFF;border:1px solid #1D5CC9">{{playLabel}}</button>
+<button type="button" onClick="{{next}}" style="flex:1;min-height:56px;border-radius:12px;font-family:Inter,sans-serif;font-size:20px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#142032;border:1px solid #D8DEE6">Next ›</button>
+<button type="button" onClick="{{restart}}" style="flex:1;min-height:56px;border-radius:12px;font-family:Inter,sans-serif;font-size:20px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#142032;border:1px solid #D8DEE6">↻ Restart</button>
+</div>
+<div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:32px;font-weight:700">How to read the graph</div>
+<div style="display:flex;align-items:center;gap:14px;font-size:19px;line-height:26px"><span style="display:inline-block;width:56px;height:4px;background:#1D5CC9;border-radius:2px"></span>a message: from a send to the receive that takes it</div>
+<div style="display:flex;align-items:center;gap:14px;font-size:19px;line-height:26px"><span style="display:inline-block;width:56px;height:3px;background:#7C889A;border-radius:2px"></span>program order: one rank’s events, in order</div>
+<div style="display:flex;align-items:center;gap:14px;font-size:19px;line-height:26px"><span style="display:inline-block;width:56px;height:0;border-top:3px dashed #9AA6B5"></span>a choice kept for later</div>
+<p style="margin:0;font-size:17px;line-height:24px;color:#4B5869">One graph stands for every run with the same matches, so the search never tries the same behaviour in different orders. Simplified: each call is shown as one event.</p>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"secondsPerStep":{"editor":"range","default":4,"min":2,"max":10,"step":0.5,"unit":"s"},"$preview":{"width":2560,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, playing: true };
+  }
+  componentDidMount() { this.schedule(); }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.step !== this.state.step || prevState.playing !== this.state.playing) this.schedule();
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  schedule() {
+    clearTimeout(this.timer);
+    if (!this.state.playing) return;
+    const last = this.steps().length - 1;
+    const ms = (this.props.secondsPerStep ?? 4) * 1000;
+    const nextStep = this.state.step >= last ? 0 : this.state.step + 1;
+    this.timer = setTimeout(() => this.setState({ step: nextStep }), this.state.step >= last ? ms * 2 : ms);
+  }
+  steps() {
+    return [
+      { t: 'The program', c: 'Three ranks. Rank 2’s first receive accepts a message from any rank. MPI orders messages only between one sender and one receiver, so x and z are not ordered. The search will find every behaviour this allows.' },
+      { t: 'Rank 0 sends x', c: 'Every send starts out buffered: MPI may copy the message and return, so rank 0 does not wait for a receiver and continues.' },
+      { t: 'Rank 0 sends y', c: 'Grey arrows are program order: the events of one rank, in the order it makes its calls.' },
+      { t: 'Rank 1 receives y', c: 'The receive is matched with the only message addressed to rank 1. Blue arrows are messages, from a send to the receive that takes it.' },
+      { t: 'Rank 1 sends z', c: 'Now two messages wait at rank 2: x from rank 0 and z from rank 1.' },
+      { t: 'Rank 2 receives from any rank', c: 'Both x and z fit this receive. The search branches: first the receive takes x; the other choice, z, is kept for later (dashed).' },
+      { t: 'Behaviour 1: complete', c: 'receive(from 1) takes z, and every rank finishes. This graph stands for every run in which the first receive takes x.' },
+      { t: 'Going back: the receive takes z', c: 'The search revisits the choice it kept: rank 2’s first receive takes z instead. Now receive(from 1) waits for a second message from rank 1 that never comes, and x is never received. Behaviour 2: a deadlock, possible only because x was buffered and z overtook it.' },
+      { t: 'Lazy buffering: does a waiting send add anything?', c: 'If send x waited until x was received, rank 0 could not send y, so z could not exist when rank 2’s first receive is matched: it would take x, which is behaviour 1 again. No new behaviour, so the search ends.' },
+      { t: 'Done: 2 behaviours', c: 'Both behaviours are found, the deadlock included. On real Open MPI, 20 of 20 plain runs never hung; MUST saw the deadlock in 7 of 10 runs.' }
+    ];
+  }
+  renderVals() {
+    const s = this.state.step;
+    const steps = this.steps();
+    const last = steps.length - 1;
+    const appear = { sx: 1, sy: 2, r1y: 3, sz: 4, rany: 5, r1: 6 };
+    const node = (id) => {
+      const a = appear[id];
+      if (s < a) return { o: 0, bg: '#FFFFFF', bd: '2px solid #142032', tf: 'scale(0.85)' };
+      if (id === 'r1' && s >= 7) return { o: 1, bg: '#FFF1E8', bd: '3px dashed #B8430B', tf: 'scale(1)' };
+      if (id === 'sx' && s >= 7) return { o: 1, bg: '#FFF1E8', bd: '3px solid #B8430B', tf: 'scale(1)' };
+      if (s === a || (id === 'rany' && s === 7)) return { o: 1, bg: '#EAF1FC', bd: '3px solid #1D5CC9', tf: 'scale(1.04)' };
+      return { o: 1, bg: '#FFFFFF', bd: '2px solid #142032', tf: 'scale(1)' };
+    };
+    const draw = (len, on) => ({ o: on ? 1 : 0, d: on ? 0 : len });
+    const e = {
+      poxy: draw(33, s >= 2),
+      my: draw(550, s >= 3),
+      por1: draw(33, s >= 4),
+      mx: draw(922, s >= 5 && s <= 6),
+      mxalt: { o: s >= 7 ? 1 : 0 },
+      mzalt: { o: s >= 5 && s <= 6 ? 1 : 0 },
+      mz: draw(302, s >= 7),
+      mz2: draw(457, s === 6),
+      por2: draw(33, s >= 6)
+    };
+    const l = {
+      takesx: s >= 5 && s <= 6 ? 1 : 0,
+      altz: s >= 5 && s <= 6 ? 1 : 0,
+      takesz: s >= 7 ? 1 : 0,
+      never: s >= 7 ? 1 : 0,
+      waits: s >= 7 ? 1 : 0,
+      b1: s === 6 ? 1 : 0,
+      b2: s >= 7 ? 1 : 0
+    };
+    return {
+      n: { sx: node('sx'), sy: node('sy'), r1y: node('r1y'), sz: node('sz'), rany: node('rany'), r1: node('r1') },
+      e: e,
+      l: l,
+      stepNo: s + 1,
+      stepCount: steps.length,
+      title: steps[s].t,
+      caption: steps[s].c,
+      playLabel: this.state.playing ? 'Ⅱ Pause' : '▶ Play',
+      toggle: () => this.setState({ playing: !this.state.playing }),
+      next: () => this.setState({ step: Math.min(last, s + 1), playing: false }),
+      back: () => this.setState({ step: Math.max(0, s - 1), playing: false }),
+      restart: () => this.setState({ step: 0, playing: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

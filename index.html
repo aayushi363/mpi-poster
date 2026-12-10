@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Systems Day poster: model checking MPI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Stateless model checking of MPI with reads-from DPOR: Systems Day poster, Aayushi Gautam, Gene Cooperman (Northeastern University), Rupak Majumdar (MPI-SWS).">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0E1A2B}
+x-dc{display:none}
+#stage{position:absolute;left:0;top:0;width:2560px;height:1440px;transform-origin:0 0}
+#fit-hint{position:absolute;left:0;right:0;display:none;text-align:center;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#C3CEDC;padding:0 16px}
+</style>
+<script src="qr.js"></script>
+<script src="poster-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1D5CC9}a:hover{color:#123F8F}
+</style>
+</helmet>
+<div style="width:2560px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;background:#EEF1F5;font-family:Inter,system-ui,sans-serif;color:#142032;overflow:hidden">
+<header style="background:#0E1A2B;padding:18px 56px 18px;display:flex;justify-content:space-between;align-items:center;gap:64px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:60px;line-height:66px;font-weight:700;color:#FFFFFF">Stateless Model Checking of MPI with Reads-From DPOR</h1>
+<div style="font-size:26px;line-height:36px;color:#C3CEDC">Our checker explores every behaviour the MPI standard allows and finds hangs that testing, MUST and SimGrid miss, with no false alarms.</div>
+<div style="font-size:20px;line-height:28px;color:#FFFFFF;margin-top:4px">Aayushi Gautam · Gene Cooperman (advisor), Northeastern University · Rupak Majumdar (collaborator), MPI-SWS</div>
+</div>
+<div style="width:960px;flex-shrink:0;display:flex;gap:20px">
+<div style="flex:1;min-width:0;border:1px solid #2A3A52;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px"><div style="font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:50px;font-weight:700;color:#8DB8FF">0</div><div style="font-size:17px;line-height:23px;color:#C3CEDC">false alarms on 3,165 bug-benchmark cases (SimGrid: 67, ISP: 502)</div></div>
+<div style="flex:1;min-width:0;border:1px solid #2A3A52;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px"><div style="font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:50px;font-weight:700;color:#8DB8FF">40,320 → 1</div><div style="font-size:17px;line-height:23px;color:#C3CEDC">executions to cover a fan-in with one behaviour (SimGrid → ours)</div></div>
+<a href="replay.html" style="flex:1;min-width:0;border:1px solid #FFA266;border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:6px;text-decoration:none"><div style="font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:50px;font-weight:700;color:#FFA266">20 / 20</div><div style="font-size:17px;line-height:23px;color:#C3CEDC">Open MPI runs hang; SimGrid and ISP call it safe.</div><div style="font-size:17px;line-height:23px;font-weight:700;color:#FFFFFF">▶ Tap to watch the real runs</div></a>
+<div style="width:150px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px"><div data-static="" data-qr="132" style="width:144px;height:144px;flex-shrink:0;background:#FFFFFF;border-radius:8px;display:flex;align-items:center;justify-content:center"></div><span style="font-size:15px;line-height:19px;font-weight:600;color:#FFFFFF;text-align:center">Scan to open this poster</span></div></div>
+</header>
+<main style="flex:1;min-height:0;padding:20px 56px 0;display:grid;grid-template-columns:620px 560px 600px 548px;gap:40px">
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0"><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">1.</span> A hang that hides from testing</h2>
+<pre style="margin:0;background:#F2F4F7;border-radius:10px;padding:16px 18px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:17px;line-height:26px;color:#142032;white-space:pre">rank 0: send(x → 2);  send(y → 1)
+rank 1: receive(from 0);  send(z → 2)
+rank 2: receive(from any);  receive(from 1)</pre>
+<div role="img" aria-label="{{tlAria}}" style="position:relative;width:100%;height:200px;background:#FAFBFC;border-radius:10px;overflow:hidden">
+<div style="position:absolute;left:10px;top:17px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#4B5869">rank 0</div>
+<div style="position:absolute;left:10px;top:71px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#4B5869">rank 1</div>
+<div style="position:absolute;left:10px;top:125px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#4B5869">rank 2</div>
+<div style="position:absolute;left:80px;top:25px;width:470px;height:2px;background:#D8DEE6"></div>
+<div style="position:absolute;left:80px;top:79px;width:470px;height:2px;background:#D8DEE6"></div>
+<div style="position:absolute;left:80px;top:133px;width:470px;height:2px;background:#D8DEE6"></div>
+<sc-for list="{{tlItems}}" as="it" hint-placeholder-count="0"><div style="{{it.style}}">{{it.text}}</div></sc-for>
+<div style="position:absolute;left:12px;right:12px;bottom:6px;font-size:15px;line-height:20px;font-weight:600;color:{{tlCaptionColor}}">{{tlCaption}}</div>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<button type="button" onClick="{{playEager}}" style="min-height:44px;padding:0 16px;border-radius:10px;font-family:Inter,sans-serif;font-size:16px;font-weight:600;cursor:pointer;{{eagerBtnStyle}}">x buffered (eager)</button>
+<button type="button" onClick="{{playRdv}}" style="min-height:44px;padding:0 16px;border-radius:10px;font-family:Inter,sans-serif;font-size:16px;font-weight:600;cursor:pointer;{{rdvBtnStyle}}">x rendezvous</button>
+<span style="font-size:15px;color:#4B5869;margin-left:auto">step {{tlStepLabel}}</span>
+</div>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">If x is buffered, rank 0 moves on and z can reach rank 2 first. MPI orders messages only per sender, so receive(from any) may take z, and rank 2 then waits for a message rank 1 never sends.</p>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:26px;padding:2px 0;border-bottom:1px solid #E8ECF1"><span style="font-weight:400;color:#142032">Open MPI 4.1.6, 20 plain runs</span><span style="font-weight:600;color:#4B5869;text-align:right">never hung</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:26px;padding:2px 0;border-bottom:1px solid #E8ECF1"><span style="font-weight:400;color:#142032">MUST runtime checker, 10 runs</span><span style="font-weight:600;color:#142032;text-align:right">reported in 7</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:26px;padding:2px 0;border-bottom:1px solid #E8ECF1"><span style="font-weight:400;color:#142032">SimGrid 4.1 model checker, eager sends</span><span style="font-weight:600;color:#B8430B;text-align:right">“no deadlock”: missed</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:26px;padding:2px 0;border-bottom:1px solid #E8ECF1"><span style="font-weight:400;color:#142032">ISP 0.3.1 model checker</span><span style="font-weight:600;color:#142032;text-align:right">found</span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;font-size:17px;line-height:26px;padding:2px 0;border-bottom:1px solid #E8ECF1"><span style="font-weight:700;color:#142032">RF-DPOR-MPI (ours)</span><span style="font-weight:600;color:#1D5CC9;text-align:right">found, every time</span></div>
+</div>
+</div><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">2.</span> A hang model checkers miss</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">This program uses only plain <span style="font-family:'JetBrains Mono',monospace;font-size:17px">MPI_Send</span> and one wait-for-any: no wildcard receive. It deadlocks only if one small message is buffered while two large ones wait for their receivers. Open MPI’s 4 KiB eager limit does exactly that, and on unmodified Open MPI 4.1.6 the program <b style="color:#B8430B">hung in 20 of 20 runs</b>. SimGrid and ISP pick one buffering mode for all sends and report the program safe.</p>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0"><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">3.</span> Five run-time choices</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">Even with fixed inputs, an MPI run depends on five choices made at run time:</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:18px;line-height:26px;font-weight:700;color:#142032"><span style="font-family:'JetBrains Mono',monospace;color:#1D5CC9;font-weight:600">N0</span> Interleaving</span><span style="font-size:18px;line-height:26px;color:#142032">which rank runs next</span></div>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:18px;line-height:26px;font-weight:700;color:#142032"><span style="font-family:'JetBrains Mono',monospace;color:#1D5CC9;font-weight:600">N1</span> Matching</span><span style="font-size:18px;line-height:26px;color:#142032">which message a receive(from any) takes</span></div>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:18px;line-height:26px;font-weight:700;color:#142032"><span style="font-family:'JetBrains Mono',monospace;color:#1D5CC9;font-weight:600">N2</span> Buffering</span><span style="font-size:18px;line-height:26px;color:#142032">whether a send waits for its receiver; libraries decide by size</span></div>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:18px;line-height:26px;font-weight:700;color:#142032"><span style="font-family:'JetBrains Mono',monospace;color:#1D5CC9;font-weight:600">N3</span> Completion</span><span style="font-size:18px;line-height:26px;color:#142032">which request wait-for-any or test reports as done</span></div>
+<div style="display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:18px;line-height:26px;font-weight:700;color:#142032"><span style="font-family:'JetBrains Mono',monospace;color:#1D5CC9;font-weight:600">N4</span> Collectives</span><span style="font-size:18px;line-height:26px;color:#142032">whether a broadcast or reduce makes ranks wait for one another</span></div>
+</div>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">Testing samples one combination per run. A checker must cover all of them without drowning in them.</p>
+</div><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">4.</span> Behaviours, not schedules</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">Two runs behave the same if each receive gets the same message and each wait-for-any or test the same answer. We explore each behaviour once, as an <b>execution graph</b>: events plus which send each receive read.</p>
+<div style="background:#F2F4F7;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:16px;line-height:22px;color:#4B5869">8 ranks send to rank 0, which receives from each by name: one behaviour.</div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 112px;gap:12px;align-items:center">
+<span style="font-size:16px;line-height:20px;color:#142032">SimGrid 4.1<br><span style="color:#4B5869">executions</span></span>
+<div style="height:14px;background:#E1E6EC;border-radius:7px;overflow:hidden"><div style="height:14px;background:#B8430B;border-radius:7px;{{raceSgBar}}"></div></div>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:38px;font-weight:700;color:#B8430B;text-align:right;font-variant-numeric:tabular-nums">{{raceSg}}</span>
+<span style="font-size:16px;line-height:20px;color:#142032">Ours<br><span style="color:#4B5869">execution graphs</span></span>
+<div style="height:14px;background:#E1E6EC;border-radius:7px;overflow:hidden"><div style="height:14px;width:6px;background:#1D5CC9;border-radius:7px;{{raceOursBar}}"></div></div>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:38px;font-weight:700;color:#1D5CC9;text-align:right">{{raceOurs}}</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button type="button" onClick="{{runRace}}" style="min-height:44px;padding:0 16px;border-radius:10px;font-family:Inter,sans-serif;font-size:16px;font-weight:600;cursor:pointer;background:#FFFFFF;color:#142032;border:1px solid #D8DEE6">Run again</button>
+<span style="font-size:14px;line-height:19px;color:#4B5869">Counts measured; the animation speed is illustrative.</span>
+</div>
+</div>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">MPI-4.1’s matching rules become axioms over graphs; checking one is a polynomial-time cycle check. The search extends Must (OOPSLA 2024). <a href="algorithm.html" style="color:#1D5CC9;font-weight:700;text-decoration:none">▶ Watch it build the graphs, step by step</a></p>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0"><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">5.</span> Lazy buffering</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032"><span style="font-family:'JetBrains Mono',monospace;font-size:17px">MPI_Send</span> may return at once (eager) or wait for its receiver (rendezvous), chosen per call. Trying both for every send costs 2<sup>n</sup>. We run every send eager and add its rendezvous variant only when the send is still unmatched where its rank must wait for it.</p>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">This suffices because rendezvous only ever adds deadlocks (838,750 relabellings tested, none failed).</p>
+<div style="background:#F2F4F7;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:16px;line-height:22px;color:#4B5869">Four independent copies of a 3-rank program:</div>
+<div style="display:flex;align-items:baseline;gap:28px">
+<div><span style="font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:46px;font-weight:700;color:#B8430B">16.8 M</span> <span style="font-size:16px;color:#4B5869">buffering combinations</span></div>
+<div><span style="font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:46px;font-weight:700;color:#1D5CC9">81</span> <span style="font-size:16px;color:#4B5869">behaviours, from 1,866 graphs in 5.3 s</span></div>
+</div></div>
+</div><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">6.</span> Results on bug benchmarks</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:18px;line-height:24px;font-weight:700;color:#142032">MPI Bugs Initiative (1,761 cases)</div><table style="width:100%;border-collapse:collapse;font-size:18px;line-height:24px;font-variant-numeric:tabular-nums"><thead><tr><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6;text-align:left">Tool</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Found</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Missed</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">False alarms</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Undecided</th></tr></thead><tbody><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;;text-align:left">RF-DPOR-MPI (ours)</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">985</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">28</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;;color:#1D5CC9;font-weight:700">0</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">0</td></tr><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;text-align:left">SimGrid 4.1</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">964</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">48</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;color:#B8430B;font-weight:700">3</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">14</td></tr><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;text-align:left">ISP 0.3.1</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">945</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">67</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;color:#B8430B;font-weight:700">476</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">2</td></tr></tbody></table></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:18px;line-height:24px;font-weight:700;color:#142032">MPI-BugBench, level 2 (1,404 cases)</div><table style="width:100%;border-collapse:collapse;font-size:18px;line-height:24px;font-variant-numeric:tabular-nums"><thead><tr><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6;text-align:left">Tool</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Found</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Missed</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">False alarms</th><th style="text-align:right;font-weight:600;font-size:15px;color:#4B5869;padding:5px 8px;border-bottom:2px solid #D8DEE6">Undecided</th></tr></thead><tbody><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;;text-align:left">RF-DPOR-MPI (ours)</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">1,138</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">44</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;;color:#1D5CC9;font-weight:700">0</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#1D5CC9;font-weight:700;background:#EAF1FC;">29</td></tr><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;text-align:left">SimGrid 4.1</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">1,099</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">84</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;color:#B8430B;font-weight:700">64</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">28</td></tr><tr><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;text-align:left">ISP 0.3.1</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">745</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">311</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;;color:#B8430B;font-weight:700">26</td><td style="padding:5px 8px;text-align:right;border-bottom:1px solid #E8ECF1;color:#142032;font-weight:400;">161</td></tr></tbody></table></div>
+<p style="margin:0;font-size:16px;line-height:23px;color:#4B5869">Disputed, undefined-behaviour and portability cases are left out for all tools. Seven of our 41 need their MPI_Buffer_attach calls removed.</p>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:18px;line-height:24px;font-weight:700;color:#142032">41 programs with a known bug: how many each tool finds</div><div style="display:grid;grid-template-columns:200px minmax(0,1fr) 44px;gap:2px 10px;align-items:center"><span style="font-size:15px;line-height:20px;color:#142032;font-weight:700">Ours</span><div style="height:12px;background:#E1E6EC;border-radius:6px;overflow:hidden"><div style="height:12px;width:100%;background:#1D5CC9;border-radius:6px"></div></div><span style="font-size:17px;line-height:20px;font-weight:700;color:#1D5CC9;text-align:right;font-variant-numeric:tabular-nums">41</span><span style="font-size:15px;line-height:20px;color:#142032">SimGrid-MC, any setting</span><div style="height:12px;background:#E1E6EC;border-radius:6px;overflow:hidden"><div style="height:12px;width:58.5%;background:#7C889A;border-radius:6px"></div></div><span style="font-size:17px;line-height:20px;font-weight:700;color:#142032;text-align:right;font-variant-numeric:tabular-nums">24</span><span style="font-size:15px;line-height:20px;color:#142032">MUST, every run of 10</span><div style="height:12px;background:#E1E6EC;border-radius:6px;overflow:hidden"><div style="height:12px;width:46.3%;background:#7C889A;border-radius:6px"></div></div><span style="font-size:17px;line-height:20px;font-weight:700;color:#142032;text-align:right;font-variant-numeric:tabular-nums">19</span></div></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0"><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">7.</span> Why trust a checker?</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">A checker that wrongly says “safe” is worse than none. Four independent definitions of MPI must agree:</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="border:1px solid #D8DEE6;border-radius:10px;padding:8px 12px;background:#F7F9FB;display:flex;flex-direction:column"><span style="font-size:17px;line-height:22px;font-weight:700;color:#142032">Brute-force oracle</span><span style="font-size:15px;line-height:20px;color:#4B5869">every run, by brute force</span></div>
+<div style="border:1px solid #D8DEE6;border-radius:10px;padding:8px 12px;background:#F7F9FB;display:flex;flex-direction:column"><span style="font-size:17px;line-height:22px;font-weight:700;color:#142032">Executable axioms</span><span style="font-size:15px;line-height:20px;color:#4B5869">graph semantics</span></div>
+<div style="border:1px solid #D8DEE6;border-radius:10px;padding:8px 12px;background:#F7F9FB;display:flex;flex-direction:column"><span style="font-size:17px;line-height:22px;font-weight:700;color:#142032">Python prototype</span><span style="font-size:15px;line-height:20px;color:#4B5869">algorithm as a spec</span></div>
+<div style="border:1px solid #D8DEE6;border-radius:10px;padding:8px 12px;background:#F7F9FB;display:flex;flex-direction:column"><span style="font-size:17px;line-height:22px;font-weight:700;color:#142032">C++ tool</span><span style="font-size:15px;line-height:20px;color:#4B5869">real MPI C code, on McMini</span></div>
+</div>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">They agree on every test set and on tens of thousands of random programs; this caught two missed-deadlock bugs in our own tool. Core lemmas are machine-checked in Isabelle/HOL and Lean 4.</p>
+</div><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">8.</span> Found along the way</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032"><b>Real libraries mix behaviours.</b> An execution of the standard’s Fig. 6.12 that needs a non-synchronizing broadcast occurred in 450 of 450 runs on each of Open MPI, MPICH and Intel MPI.</p>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032"><b>Mixing matters.</b> 2.5–5.3% of generated collective programs deadlock only when some collectives synchronize and others do not.</p>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032"><b>The standard’s text.</b> MPI-4.1 Example 6.36 says its calls have no deadlock-free order, yet its own order is deadlock-free: an erratum candidate.</p>
+</div><div style="background:#FFFFFF;border:1px solid #D8DEE6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:38px;font-weight:700;color:#142032"><span style="color:#1D5CC9">9.</span> Real code, and next</h2>
+<p style="margin:0;font-size:19px;line-height:27px;color:#142032">Two known races in the CFD code peclet-core, found at 2 ranks in seconds (seen upstream at 768–1,536 ranks). MUST missed the first in 30 of 30 runs; SimGrid’s model checker gives no verdict on either, in any configuration (4.1 and current master). Next: an optimality proof; one-sided (RMA) communication.</p>
+</div></div>
+</main>
+<footer style="padding:12px 56px 16px;display:flex;justify-content:space-between;gap:40px;font-size:15px;line-height:22px;color:#4B5869">
+<span>References: Must, Enea et al., OOPSLA 2024 · MPI-4.1 standard, MPI Forum 2023 · MPI Bugs Initiative · MPI-BugBench, EuroMPI 2024 · McMini model checker</span>
+<span>[Contact email] · [Link to paper and tool]</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2560,"height":1440}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'eager', step: 0, hold: 0, tick: 0, raceStart: 0 }; }
+componentDidMount() {
+this.setState({ raceStart: Date.now() });
+this.timer = setInterval(() => this.onTick(), 100);
+}
+componentWillUnmount() { clearInterval(this.timer); }
+onTick() {
+const st = this.state;
+const now = Date.now();
+let next = { tick: st.tick + 1 };
+if (now - st.raceStart > 22000) next.raceStart = now;
+if ((st.tick + 1) % 15 === 0) {
+const last = st.mode === 'eager' ? 6 : 5;
+if (st.step < last) next.step = st.step + 1;
+else if (st.hold < 2) next.hold = st.hold + 1;
+else { next.mode = st.mode === 'eager' ? 'rdv' : 'eager'; next.step = 0; next.hold = 0; }
+}
+this.setState(next);
+}
+renderVals() {
+const INK = '#142032', MUTED = '#4B5869', BLUE = '#1D5CC9', ORANGE = '#B8430B';
+const st = this.state;
+const step = st.step;
+const show = (a, b) => (step >= a && step <= (b === undefined ? 99 : b)) ? 1 : 0;
+const items = [];
+const T = 'transition:opacity .45s;';
+const dot = (x, y, a, b, c) => items.push({ text: '', style: 'position:absolute;left:' + (x - 6) + 'px;top:' + (y - 6) + 'px;width:12px;height:12px;border-radius:6px;background:' + (c || INK) + ';' + T + 'opacity:' + show(a, b) });
+const ring = (x, y, a, b, c) => items.push({ text: '', style: 'position:absolute;left:' + (x - 11) + 'px;top:' + (y - 11) + 'px;width:18px;height:18px;border-radius:11px;border:2px solid ' + c + ';' + T + 'opacity:' + show(a, b) });
+const arrow = (x1, y1, x2, y2, a, c, dashed, b) => {
+const dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+items.push({ text: '', style: 'position:absolute;left:' + x1 + 'px;top:' + (y1 - 1) + 'px;width:' + (L - 8) + 'px;height:0;border-top:2px ' + (dashed ? 'dashed' : 'solid') + ' ' + c + ';transform-origin:0 0;transform:rotate(' + ang + 'deg);' + T + 'opacity:' + show(a, b) });
+items.push({ text: '', style: 'position:absolute;left:' + x2 + 'px;top:' + y2 + 'px;width:0;height:0;border-left:11px solid ' + c + ';border-top:6px solid transparent;border-bottom:6px solid transparent;transform-origin:0 0;transform:rotate(' + ang + 'deg) translate(-11px,-6px);' + T + 'opacity:' + show(a, b) });
+};
+const bar = (x1, x2, y, a, b) => items.push({ text: '', style: 'position:absolute;left:' + x1 + 'px;top:' + (y - 4) + 'px;width:' + (x2 - x1) + 'px;height:8px;border-radius:4px;background:' + ORANGE + ';' + T + 'opacity:' + show(a, b) });
+const label = (x, y, t, a, c, b, w) => items.push({ text: t, style: 'position:absolute;left:' + x + 'px;top:' + y + 'px;font-size:13px;line-height:16px;white-space:nowrap;font-weight:' + (w || 400) + ';color:' + (c || INK) + ';' + T + 'opacity:' + show(a, b) });
+let captions, last;
+if (st.mode === 'eager') {
+last = 6;
+dot(120, 26, 1); label(98, 6, 'send x', 1); arrow(120, 26, 536, 128, 1, MUTED, true); label(132, 44, 'x (buffered)', 1, MUTED);
+dot(190, 26, 2); label(170, 6, 'send y', 2); arrow(190, 26, 252, 77, 2, INK);
+dot(256, 80, 3); label(232, 88, 'recv(0)', 3);
+dot(322, 80, 4); label(318, 60, 'send z', 4); arrow(322, 80, 376, 130, 4, INK);
+dot(380, 134, 5); ring(380, 134, 5, 99, BLUE); label(330, 142, 'recv(any) takes z', 5, BLUE, 99, 700);
+bar(430, 550, 134, 6); label(446, 110, 'recv(1) blocks', 6, ORANGE, 99, 700);
+captions = ['Rank 0 sends x, y to two ranks. Will rank 2 finish?', 'Rank 0 sends x. It is buffered, so rank 0 moves on.', 'Rank 0 sends y to rank 1.', 'Rank 1 receives y.', 'Rank 1 sends z to rank 2; it can overtake x.', 'receive(from any) takes z: MPI orders messages only per sender.', 'receive(from 1) waits forever: deadlock.'];
+} else {
+last = 5;
+dot(120, 26, 1); label(98, 6, 'send x', 1); bar(126, 196, 26, 1, 1); label(130, 38, 'rank 0 waits', 1, ORANGE, 1, 700);
+arrow(120, 26, 196, 130, 2, INK); dot(200, 134, 2); ring(200, 134, 2, 99, BLUE); label(150, 142, 'recv(any) takes x', 2, BLUE, 99, 700);
+dot(240, 26, 3); label(220, 6, 'send y', 3); arrow(240, 26, 302, 77, 3, INK); dot(306, 80, 3); label(282, 88, 'recv(0)', 3);
+dot(360, 80, 4); label(356, 60, 'send z', 4); arrow(360, 80, 416, 130, 4, INK); dot(420, 134, 4); label(400, 142, 'recv(1)', 4);
+label(450, 110, 'all ranks finish', 5, BLUE, 99, 700);
+captions = ['Same program, but x is sent rendezvous.', 'Rank 0 sends x and waits until x is matched.', 'receive(from any) must take x: z does not exist yet.', 'Rank 0 continues; rank 1 receives y.', 'Rank 1 sends z; receive(from 1) takes it.', 'Every rank finishes. The bug needs x buffered.'];
+}
+const capColor = (st.mode === 'eager' && step === 6) ? ORANGE : ((st.mode !== 'eager' && step === 5) ? BLUE : INK);
+const on = 'background:#142032;color:#FFFFFF;border:1px solid #142032';
+const off = 'background:#FFFFFF;color:#142032;border:1px solid #D8DEE6';
+const el = Math.min(1, Math.max(0, (Date.now() - st.raceStart) / 7000));
+const eased = el >= 1 ? 1 : (Math.pow(10, 3 * el) - 1) / 999;
+const sg = Math.round(40320 * eased);
+return {
+tlItems: items,
+tlCaption: captions[step] || '',
+tlCaptionColor: capColor,
+tlStepLabel: step + ' / ' + last,
+tlAria: 'Replay of the three-rank program, ' + (st.mode === 'eager' ? 'with x buffered' : 'with x rendezvous') + ': ' + (captions[step] || ''),
+eagerBtnStyle: st.mode === 'eager' ? on : off,
+rdvBtnStyle: st.mode === 'eager' ? off : on,
+playEager: () => this.setState({ mode: 'eager', step: 0, hold: 0, tick: 0 }),
+playRdv: () => this.setState({ mode: 'rdv', step: 0, hold: 0, tick: 0 }),
+raceSg: sg.toLocaleString('en-US'),
+raceSgBar: 'width:' + (eased * 100).toFixed(1) + '%',
+raceOurs: el > 0.02 ? '1' : '0',
+raceOursBar: 'opacity:' + (el > 0.02 ? 1 : 0),
+runRace: () => this.setState({ raceStart: Date.now() })
+};
+}
+}
+</script>
+</body>
+</html>
